@@ -294,6 +294,26 @@
     }
   },
   {
+    "id": "git-cherry-pick-commit",
+    "title": "Apply a Specific Commit to Current Branch (Cherry-Pick)",
+    "category": "Git",
+    "tags": [
+      "git",
+      "cherry-pick",
+      "commits",
+      "branches",
+      "cli"
+    ],
+    "code": "git cherry-pick <commit-hash>\n# Or to cherry-pick without auto-committing:\ngit cherry-pick -n <commit-hash>",
+    "language": "bash",
+    "explanation": "Extracts the exact changes introduced in a specific commit from another branch and replays them as a new commit onto your current working branch.",
+    "caveat": "If conflicts arise, resolve them and run `git cherry-pick --continue`. To cancel and revert cleanly, run `git cherry-pick --abort`.",
+    "author": {
+      "name": "Hiten Bansal",
+      "github": "HITENB05"
+    }
+  },
+  {
     "id": "git-discard-local",
     "title": "Discard All Local Uncommitted Changes",
     "category": "Git",
@@ -550,6 +570,26 @@
     }
   },
   {
+    "id": "js-array-unique-values",
+    "title": "Deduplicate Array of Primitive Values via Set",
+    "category": "JavaScript",
+    "tags": [
+      "javascript",
+      "arrays",
+      "data-structures",
+      "set",
+      "es6"
+    ],
+    "code": "const uniqueList = [...new Set(duplicateArray)];",
+    "language": "javascript",
+    "explanation": "Converts an array to an ES6 Set to remove duplicate primitive elements, then spreads the Set back into a new array.",
+    "tip": "Only works directly for primitive values such as strings and numbers. For arrays of objects, use filter() with a Map or another property-based deduplication approach.",
+    "author": {
+      "name": "Rohit Singh",
+      "github": "rohit-singh121"
+    }
+  },
+  {
     "id": "js-deep-clone-native",
     "title": "Deep Clone Complex Objects with structuredClone",
     "category": "JavaScript",
@@ -797,6 +837,26 @@
     }
   },
   {
+    "id": "python-read-csv-selective",
+    "title": "Read Only the CSV Columns You Need with Pandas",
+    "category": "Python",
+    "tags": [
+      "python",
+      "pandas",
+      "csv",
+      "memory",
+      "dtype"
+    ],
+    "code": "import pandas as pd\ndf = pd.read_csv('data.csv', usecols=['id', 'name', 'salary'], dtype={'id': 'int32'})",
+    "language": "python",
+    "explanation": "Use usecols to skip unwanted columns before pandas builds the DataFrame. Setting the ID column to int32 up front uses four bytes per value instead of eight for int64 and avoids a separate conversion after loading.",
+    "caveat": "Use int32 only for whole IDs within its range that have no missing values. Use string for identifiers with leading zeros.",
+    "author": {
+      "name": "ggtom1",
+      "github": "ggtom1"
+    }
+  },
+  {
     "id": "regex-camel-to-kebab",
     "title": "Convert camelCase to kebab-case",
     "category": "Regex",
@@ -813,6 +873,26 @@
     "author": {
       "name": "Elena Rostova",
       "github": "elenarost"
+    }
+  },
+  {
+    "id": "regex-slugify-title",
+    "title": "Convert Text to Clean URL Slug",
+    "category": "Regex",
+    "tags": [
+      "regex",
+      "javascript",
+      "slug",
+      "urls",
+      "formatting"
+    ],
+    "code": "str.toLowerCase()\n  .trim()\n  .replace(/[^\\w\\s-]/g, '')\n  .replace(/[\\s_-]+/g, '-')\n  .replace(/^-+|-+$/g, '');",
+    "language": "javascript",
+    "explanation": "Sanitizes text by stripping punctuation and special characters, collapsing whitespace/underscores into single hyphens, and trimming leading or trailing dashes.",
+    "caveat": "For non-Latin characters (accents/diacritics), normalize first with `.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')` before running regex.",
+    "author": {
+      "name": "Your Name",
+      "github": "your-github-username"
     }
   },
   {

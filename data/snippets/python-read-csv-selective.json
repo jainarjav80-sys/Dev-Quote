@@ -1,0 +1,20 @@
+{
+  "id": "python-read-csv-selective",
+  "title": "Read Only the CSV Columns You Need with Pandas",
+  "category": "Python",
+  "tags": [
+    "python",
+    "pandas",
+    "csv",
+    "memory",
+    "dtype"
+  ],
+  "code": "import pandas as pd\ndf = pd.read_csv('data.csv', usecols=['id', 'name', 'salary'], dtype={'id': 'int32'})",
+  "language": "python",
+  "explanation": "Use usecols to skip unwanted columns before pandas builds the DataFrame. Setting the ID column to int32 up front uses four bytes per value instead of eight for int64 and avoids a separate conversion after loading.",
+  "caveat": "Use int32 only for whole IDs within its range that have no missing values. Use string for identifiers with leading zeros.",
+  "author": {
+    "name": "ggtom1",
+    "github": "ggtom1"
+  }
+}
